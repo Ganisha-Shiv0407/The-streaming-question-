@@ -1,0 +1,23 @@
+def find_loyal_customers(file_yesterday: str, file_today: str) -> set[str]:
+    """Finds customers present in both files using optimal memory streaming."""
+    # Step 1: Load yesterday's unique customers into memory
+    yesterday_customers = set()
+    
+    with open(file_yesterday, 'r') as f_yesterday:
+        for line in f_yesterday:
+            # Assumes CSV format: CustomerId,PageId
+            customer_id, _ = line.strip().split(',')
+            yesterday_customers.add(customer_id)
+            
+    # Step 2: Stream today's file and check against yesterday's set
+    loyal_customers = set()
+    
+    with open(file_today, 'r') as f_today:
+        for line in f_today:
+            customer_id, _ = line.strip().split(',')
+            
+            # O(1) time complexity lookup
+            if customer_id in yesterday_customers:
+                loyal_customers.add(customer_id)
+                
+    return loyal_customers
